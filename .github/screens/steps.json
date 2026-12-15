@@ -1,0 +1,89 @@
+{
+  "base": "http://localhost:4146",
+  "out": "/Users/cmather/elements/projects/demos/_shots/expense-reports",
+  "debugPort": 9446,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@slipjar.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "receipts"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/queue"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "approvals"
+    },
+    {
+      "eval": "location.href = document.querySelectorAll('a.queue-row')[3].href"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "report"
+    },
+    {
+      "goto": "/totals?month=2026-09"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "totals"
+    },
+    {
+      "eval": "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Sign out').click()"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "sam@slipjar.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "receipts"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "expenses"
+    }
+  ]
+}

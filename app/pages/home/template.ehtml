@@ -139,7 +139,7 @@ function reportMeta(report: ReportSummary): string {
   private group: GroupState = { ids: [], title: "", error: "" },
 ) oninit={() => updates.on("notify", (report) => onReportUpdate(state, report))}>
   <head>
-    <title>My expenses · slipjar</title>
+    <title>My expenses · Expense Reports</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

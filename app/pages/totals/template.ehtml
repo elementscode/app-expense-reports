@@ -168,7 +168,7 @@ function onUpdate(state: { totals: Totals }) {
   private state: { totals: Totals } = { totals: initial },
 ) oninit={() => updates.on("notify", () => onUpdate(state))}>
   <head>
-    <title>Totals for {monthName(state.totals.month)} · slipjar</title>
+    <title>Totals for {monthName(state.totals.month)} · Expense Reports</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

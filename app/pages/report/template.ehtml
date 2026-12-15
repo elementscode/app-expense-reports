@@ -134,7 +134,7 @@ function onDelete(view: ReportView) {
   private view: ReportView = initial,
 ) oninit={() => updates.on("notify", (report) => onUpdate(view, report))}>
   <head>
-    <title>{view.detail.report.title} · slipjar</title>
+    <title>{view.detail.report.title} · Expense Reports</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

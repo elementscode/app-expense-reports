@@ -1,0 +1,86 @@
+{
+  "app": "slipjar",
+  "slug": "expense-reports",
+  "name": "Expense Reports",
+  "kind": "expense report tool",
+  "lede": "An open source expense report tool for a company's employees and approvers, with receipt photos, reports that move from draft to approved or sent back, emails at each step and monthly totals. You customize the expense report tool with your AI agent as your company's needs change.",
+  "features": [
+    {
+      "title": "Expenses with receipts",
+      "text": "An employee adds an expense with a date, an amount, a merchant, a category, a note and a photo of the receipt."
+    },
+    {
+      "title": "Reports",
+      "text": "An employee groups expenses into a report, adds or removes expenses while the report is a draft, and submits the report for approval."
+    },
+    {
+      "title": "Approval queue",
+      "text": "An approver sees the submitted reports with the oldest first, opens a report and its receipts, and approves the report or sends the report back with a comment."
+    },
+    {
+      "title": "Sent back reports",
+      "text": "The approver's comment appears on the report in the employee's list. The employee fixes the report and submits the report again."
+    },
+    {
+      "title": "Email notifications",
+      "text": "Every other approver gets an email when an employee submits a report. The employee gets an email when an approver approves the report or sends the report back."
+    },
+    {
+      "title": "Monthly totals",
+      "text": "An approver picks a month and sees the approved and pending amounts by category and by person."
+    }
+  ],
+  "shots": [
+    {
+      "key": "approvals",
+      "label": "Approvals",
+      "text": "The reports waiting for a decision, oldest first, and the reports an approver decided recently."
+    },
+    {
+      "key": "report",
+      "label": "Report",
+      "text": "One submitted report with each expense and its receipt photo, the history of the report, and the approver's Approve and Send back buttons."
+    },
+    {
+      "key": "totals",
+      "label": "Totals",
+      "text": "A month's approved and pending amounts, by category and by person."
+    },
+    {
+      "key": "expenses",
+      "label": "My expenses",
+      "text": "An employee's reports with their status, the approver's comment on a sent back report, and the form for adding an expense with a receipt."
+    }
+  ],
+  "requests": [
+    "Add a monthly budget for each category, and show a warning on the totals page when a category goes over its budget.",
+    "Add a mileage expense that takes miles and a rate instead of a receipt photo.",
+    "Send each approver a reminder email when a report has waited more than three days for a decision."
+  ],
+  "parts": [
+    {
+      "title": "Sign-in and sessions",
+      "text": "Employee and approver accounts, and the pages only an approver can open."
+    },
+    {
+      "title": "Channels",
+      "text": "A new, approved or sent back report appears on the approver's queue and on the employee's list when the status changes."
+    },
+    {
+      "title": "File uploads",
+      "text": "The receipt photo attached to each expense, which the app checks for type and size."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends each submitted report email and each decision email."
+    },
+    {
+      "title": "Email",
+      "text": "The email to approvers when a report is submitted and the email to the employee when a report is decided."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to add an expense, submit a report and approve or send back a report."
+    }
+  ]
+}

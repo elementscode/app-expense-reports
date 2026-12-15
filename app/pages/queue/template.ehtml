@@ -55,7 +55,7 @@ function totalCents(reports: ReportSummary[]): number {
   private state: QueueState = initial,
 ) oninit={() => updates.on("notify", (report) => onUpdate(state, report))}>
   <head>
-    <title>Approvals · slipjar</title>
+    <title>Approvals · Expense Reports</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
