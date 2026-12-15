@@ -10,7 +10,7 @@ export default function route(req: Request, res: Response) {
   // The seeded accounts, so a visitor can sign in without signing up.
   let demoLogins = db.query<DemoLogin>`
     select id, name, email, role from users
-     where email like '%@slipjar.test'
+     where email like '%@example.com'
      order by role desc, name
   `.all();
 

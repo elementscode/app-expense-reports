@@ -1,4 +1,4 @@
--- add slipjar schema
+-- add schema
 
 -- Auto-update updatedAt on row changes.
 create or replace function touchUpdatedAt()

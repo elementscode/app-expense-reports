@@ -144,95 +144,95 @@ $$;
 insert into users (email, name, role, passwordHash)
 select email, name, role::userRole, crypt('receipts', genSalt('bf', 12))
   from (values
-    ('maya@slipjar.test',  'Maya Chen',     'approver'),
-    ('omar@slipjar.test',  'Omar Haddad',   'approver'),
-    ('priya@slipjar.test', 'Priya Patel',   'employee'),
-    ('jonas@slipjar.test', 'Jonas Berg',    'employee'),
-    ('lena@slipjar.test',  'Lena Okafor',   'employee'),
-    ('sam@slipjar.test',   'Sam Rivera',    'employee'),
-    ('theo@slipjar.test',  'Theo Nakamura', 'employee')
+    ('maya@example.com',  'Maya Chen',     'approver'),
+    ('omar@example.com',  'Omar Haddad',   'approver'),
+    ('priya@example.com', 'Priya Patel',   'employee'),
+    ('jonas@example.com', 'Jonas Berg',    'employee'),
+    ('lena@example.com',  'Lena Okafor',   'employee'),
+    ('sam@example.com',   'Sam Rivera',    'employee'),
+    ('theo@example.com',  'Theo Nakamura', 'employee')
   ) as seed (email, name, role);
 
-select seedReport('jonas@slipjar.test', 'Design tooling, Q3', 'approved',
-  '2026-07-03 10:00', '2026-07-03 10:20', '2026-07-06 09:15', 'omar@slipjar.test',
+select seedReport('jonas@example.com', 'Design tooling, Q3', 'approved',
+  '2026-07-03 10:00', '2026-07-03 10:20', '2026-07-06 09:15', 'omar@example.com',
   'Approved. Thanks for consolidating the seats.');
-select seedExpense('jonas@slipjar.test', 'Design tooling, Q3', '2026-07-01', 'Frameline', 4500, 'software', 'Professional seat', 'Monthly seat for the design team');
-select seedExpense('jonas@slipjar.test', 'Design tooling, Q3', '2026-07-02', 'Pixelhouse', 5999, 'software', 'Creative suite', 'Illustration and photo apps');
+select seedExpense('jonas@example.com', 'Design tooling, Q3', '2026-07-01', 'Frameline', 4500, 'software', 'Professional seat', 'Monthly seat for the design team');
+select seedExpense('jonas@example.com', 'Design tooling, Q3', '2026-07-02', 'Pixelhouse', 5999, 'software', 'Creative suite', 'Illustration and photo apps');
 
-select seedReport('priya@slipjar.test', 'Berlin client visit', 'approved',
-  '2026-08-17 16:00', '2026-08-17 16:30', '2026-08-19 11:02', 'maya@slipjar.test',
+select seedReport('priya@example.com', 'Berlin client visit', 'approved',
+  '2026-08-17 16:00', '2026-08-17 16:30', '2026-08-19 11:02', 'maya@example.com',
   '');
-select seedExpense('priya@slipjar.test', 'Berlin client visit', '2026-08-11', 'Northstar Air', 48210, 'travel', 'Economy SFO-BER', 'Round trip for the Nordwind kickoff');
-select seedExpense('priya@slipjar.test', 'Berlin client visit', '2026-08-14', 'Hotel Spreeblick', 61200, 'travel', '3 nights', '');
-select seedExpense('priya@slipjar.test', 'Berlin client visit', '2026-08-12', 'Café Kranz', 3840, 'meals', 'Lunch x2', 'Lunch with the Nordwind PM');
-select seedExpense('priya@slipjar.test', 'Berlin client visit', '2026-08-14', 'Berlin Taxi', 2650, 'travel', 'Ride to BER', '');
+select seedExpense('priya@example.com', 'Berlin client visit', '2026-08-11', 'Northstar Air', 48210, 'travel', 'Economy SFO-BER', 'Round trip for the Nordwind kickoff');
+select seedExpense('priya@example.com', 'Berlin client visit', '2026-08-14', 'Hotel Spreeblick', 61200, 'travel', '3 nights', '');
+select seedExpense('priya@example.com', 'Berlin client visit', '2026-08-12', 'Café Kranz', 3840, 'meals', 'Lunch x2', 'Lunch with the Nordwind PM');
+select seedExpense('priya@example.com', 'Berlin client visit', '2026-08-14', 'Berlin Taxi', 2650, 'travel', 'Ride to BER', '');
 
-select seedReport('theo@slipjar.test', 'Offsite snacks', 'approved',
-  '2026-08-22 12:00', '2026-08-22 12:10', '2026-08-23 08:40', 'omar@slipjar.test',
+select seedReport('theo@example.com', 'Offsite snacks', 'approved',
+  '2026-08-22 12:00', '2026-08-22 12:10', '2026-08-23 08:40', 'omar@example.com',
   'Looks good.');
-select seedExpense('theo@slipjar.test', 'Offsite snacks', '2026-08-21', 'Greenleaf Market', 8732, 'meals', 'Groceries', 'Snacks for the engineering offsite');
-select seedExpense('theo@slipjar.test', 'Offsite snacks', '2026-08-21', 'Deskline Supply', 2415, 'supplies', 'Sticky notes, markers', 'Workshop supplies');
+select seedExpense('theo@example.com', 'Offsite snacks', '2026-08-21', 'Greenleaf Market', 8732, 'meals', 'Groceries', 'Snacks for the engineering offsite');
+select seedExpense('theo@example.com', 'Offsite snacks', '2026-08-21', 'Deskline Supply', 2415, 'supplies', 'Sticky notes, markers', 'Workshop supplies');
 
-select seedReport('lena@slipjar.test', 'Customer dinner, Acme', 'approved',
-  '2026-09-10 21:00', '2026-09-10 21:05', '2026-09-12 10:30', 'maya@slipjar.test',
+select seedReport('lena@example.com', 'Customer dinner, Acme', 'approved',
+  '2026-09-10 21:00', '2026-09-10 21:05', '2026-09-12 10:30', 'maya@example.com',
   'Approved. Please note attendees on the next one.');
-select seedExpense('lena@slipjar.test', 'Customer dinner, Acme', '2026-09-10', 'Harlow & Pine', 32480, 'meals', 'Dinner for 5', 'Acme renewal dinner, 3 guests');
-select seedExpense('lena@slipjar.test', 'Customer dinner, Acme', '2026-09-10', 'City Cab', 2890, 'travel', 'Ride home', '');
+select seedExpense('lena@example.com', 'Customer dinner, Acme', '2026-09-10', 'Harlow & Pine', 32480, 'meals', 'Dinner for 5', 'Acme renewal dinner, 3 guests');
+select seedExpense('lena@example.com', 'Customer dinner, Acme', '2026-09-10', 'City Cab', 2890, 'travel', 'Ride home', '');
 
-select seedReport('jonas@slipjar.test', 'NYC conference', 'returned',
-  '2026-09-18 09:00', '2026-09-18 09:30', '2026-09-21 14:12', 'maya@slipjar.test',
+select seedReport('jonas@example.com', 'NYC conference', 'returned',
+  '2026-09-18 09:00', '2026-09-18 09:30', '2026-09-21 14:12', 'maya@example.com',
   'The hotel receipt covers two nights but the note says three. Please attach the folio for the third night, or correct the amount.');
-select seedExpense('jonas@slipjar.test', 'NYC conference', '2026-09-14', 'Bluewing Air', 38900, 'travel', 'SFO-JFK round trip', 'DesignOps Summit NYC');
-select seedExpense('jonas@slipjar.test', 'NYC conference', '2026-09-17', 'The Mercer Row', 89100, 'travel', '2 nights', 'Three nights at the conference hotel');
-select seedExpense('jonas@slipjar.test', 'NYC conference', '2026-09-15', 'DesignOps Summit', 59900, 'other', 'Conference pass', '');
+select seedExpense('jonas@example.com', 'NYC conference', '2026-09-14', 'Bluewing Air', 38900, 'travel', 'SFO-JFK round trip', 'DesignOps Summit NYC');
+select seedExpense('jonas@example.com', 'NYC conference', '2026-09-17', 'The Mercer Row', 89100, 'travel', '2 nights', 'Three nights at the conference hotel');
+select seedExpense('jonas@example.com', 'NYC conference', '2026-09-15', 'DesignOps Summit', 59900, 'other', 'Conference pass', '');
 
-select seedReport('sam@slipjar.test', 'Laptop accessories', 'returned',
-  '2026-09-19 11:00', '2026-09-19 11:15', '2026-09-22 16:45', 'omar@slipjar.test',
+select seedReport('sam@example.com', 'Laptop accessories', 'returned',
+  '2026-09-19 11:00', '2026-09-19 11:15', '2026-09-22 16:45', 'omar@example.com',
   'Please take the headphones off this one. The dock and the cable are reimbursable, personal audio is not.');
-select seedExpense('sam@slipjar.test', 'Laptop accessories', '2026-09-18', 'Circuit Hall', 34900, 'supplies', 'Thunderbolt dock', '');
-select seedExpense('sam@slipjar.test', 'Laptop accessories', '2026-09-18', 'Circuit Hall', 2900, 'supplies', 'USB-C cable 2m', '');
-select seedExpense('sam@slipjar.test', 'Laptop accessories', '2026-09-18', 'Voltmart', 24999, 'supplies', 'Headphones', 'Noise cancelling for the open office');
+select seedExpense('sam@example.com', 'Laptop accessories', '2026-09-18', 'Circuit Hall', 34900, 'supplies', 'Thunderbolt dock', '');
+select seedExpense('sam@example.com', 'Laptop accessories', '2026-09-18', 'Circuit Hall', 2900, 'supplies', 'USB-C cable 2m', '');
+select seedExpense('sam@example.com', 'Laptop accessories', '2026-09-18', 'Voltmart', 24999, 'supplies', 'Headphones', 'Noise cancelling for the open office');
 
-select seedReport('maya@slipjar.test', 'Finance software renewals', 'approved',
-  '2026-09-15 09:00', '2026-09-15 09:05', '2026-09-16 13:20', 'omar@slipjar.test',
+select seedReport('maya@example.com', 'Finance software renewals', 'approved',
+  '2026-09-15 09:00', '2026-09-15 09:05', '2026-09-16 13:20', 'omar@example.com',
   '');
-select seedExpense('maya@slipjar.test', 'Finance software renewals', '2026-09-14', 'Ledgerly', 9000, 'software', 'Accounting, monthly', '');
-select seedExpense('maya@slipjar.test', 'Finance software renewals', '2026-09-14', 'Paydock', 14200, 'software', 'Payroll, monthly', '');
+select seedExpense('maya@example.com', 'Finance software renewals', '2026-09-14', 'Ledgerly', 9000, 'software', 'Accounting, monthly', '');
+select seedExpense('maya@example.com', 'Finance software renewals', '2026-09-14', 'Paydock', 14200, 'software', 'Payroll, monthly', '');
 
-select seedReport('priya@slipjar.test', 'September team lunch', 'submitted',
+select seedReport('priya@example.com', 'September team lunch', 'submitted',
   '2026-09-26 13:30', '2026-09-26 14:00', null, null, '');
-select seedExpense('priya@slipjar.test', 'September team lunch', '2026-09-26', 'Olive & Ash', 18450, 'meals', 'Lunch for 9', 'Team lunch for the Q3 launch');
+select seedExpense('priya@example.com', 'September team lunch', '2026-09-26', 'Olive & Ash', 18450, 'meals', 'Lunch for 9', 'Team lunch for the Q3 launch');
 
-select seedReport('omar@slipjar.test', 'Vendor visit, Portland', 'submitted',
+select seedReport('omar@example.com', 'Vendor visit, Portland', 'submitted',
   '2026-09-27 10:00', '2026-09-27 10:40', null, null, '');
-select seedExpense('omar@slipjar.test', 'Vendor visit, Portland', '2026-09-23', 'Cascade Air', 24800, 'travel', 'SFO-PDX round trip', 'Packaging vendor site visit');
-select seedExpense('omar@slipjar.test', 'Vendor visit, Portland', '2026-09-24', 'Hotel Lumen', 21900, 'travel', '1 night', '');
-select seedExpense('omar@slipjar.test', 'Vendor visit, Portland', '2026-09-24', 'Night Market Kitchen', 6420, 'meals', 'Dinner x2', 'Dinner with the vendor lead');
+select seedExpense('omar@example.com', 'Vendor visit, Portland', '2026-09-23', 'Cascade Air', 24800, 'travel', 'SFO-PDX round trip', 'Packaging vendor site visit');
+select seedExpense('omar@example.com', 'Vendor visit, Portland', '2026-09-24', 'Hotel Lumen', 21900, 'travel', '1 night', '');
+select seedExpense('omar@example.com', 'Vendor visit, Portland', '2026-09-24', 'Night Market Kitchen', 6420, 'meals', 'Dinner x2', 'Dinner with the vendor lead');
 
-select seedReport('lena@slipjar.test', 'Office supplies restock', 'submitted',
+select seedReport('lena@example.com', 'Office supplies restock', 'submitted',
   '2026-09-28 15:00', '2026-09-28 15:20', null, null, '');
-select seedExpense('lena@slipjar.test', 'Office supplies restock', '2026-09-28', 'Deskline Supply', 11860, 'supplies', 'Paper, toner', '');
-select seedExpense('lena@slipjar.test', 'Office supplies restock', '2026-09-28', 'Parcelbox', 4599, 'supplies', 'Whiteboard markers', '');
+select seedExpense('lena@example.com', 'Office supplies restock', '2026-09-28', 'Deskline Supply', 11860, 'supplies', 'Paper, toner', '');
+select seedExpense('lena@example.com', 'Office supplies restock', '2026-09-28', 'Parcelbox', 4599, 'supplies', 'Whiteboard markers', '');
 
-select seedReport('sam@slipjar.test', 'Sales trip, Chicago', 'submitted',
+select seedReport('sam@example.com', 'Sales trip, Chicago', 'submitted',
   '2026-09-29 18:00', '2026-09-29 18:25', null, null, '');
-select seedExpense('sam@slipjar.test', 'Sales trip, Chicago', '2026-09-24', 'Midway Air', 41200, 'travel', 'SFO-ORD round trip', 'Midwest pipeline week');
-select seedExpense('sam@slipjar.test', 'Sales trip, Chicago', '2026-09-25', 'Lakeshore Hotel', 52800, 'travel', '2 nights', '');
-select seedExpense('sam@slipjar.test', 'Sales trip, Chicago', '2026-09-26', 'The Copper Grill', 9870, 'meals', 'Dinner x3', 'Prospect dinner, Ridgeline');
+select seedExpense('sam@example.com', 'Sales trip, Chicago', '2026-09-24', 'Midway Air', 41200, 'travel', 'SFO-ORD round trip', 'Midwest pipeline week');
+select seedExpense('sam@example.com', 'Sales trip, Chicago', '2026-09-25', 'Lakeshore Hotel', 52800, 'travel', '2 nights', '');
+select seedExpense('sam@example.com', 'Sales trip, Chicago', '2026-09-26', 'The Copper Grill', 9870, 'meals', 'Dinner x3', 'Prospect dinner, Ridgeline');
 
-select seedReport('theo@slipjar.test', 'Dev subscriptions', 'draft',
+select seedReport('theo@example.com', 'Dev subscriptions', 'draft',
   '2026-09-25 17:00', null, null, null, '');
-select seedExpense('theo@slipjar.test', 'Dev subscriptions', '2026-09-20', 'Codehaven', 2100, 'software', 'Team plan, monthly', '');
-select seedExpense('theo@slipjar.test', 'Dev subscriptions', '2026-09-22', 'Toolsmith', 7790, 'software', 'IDE license', '');
+select seedExpense('theo@example.com', 'Dev subscriptions', '2026-09-20', 'Codehaven', 2100, 'software', 'Team plan, monthly', '');
+select seedExpense('theo@example.com', 'Dev subscriptions', '2026-09-22', 'Toolsmith', 7790, 'software', 'IDE license', '');
 
-select seedReport('maya@slipjar.test', 'Audit prep', 'draft',
+select seedReport('maya@example.com', 'Audit prep', 'draft',
   '2026-09-29 09:00', null, null, null, '');
-select seedExpense('maya@slipjar.test', 'Audit prep', '2026-09-29', 'PrintWorks', 6240, 'supplies', 'Binding, printing', 'Printed binders for the auditors');
+select seedExpense('maya@example.com', 'Audit prep', '2026-09-29', 'PrintWorks', 6240, 'supplies', 'Binding, printing', 'Printed binders for the auditors');
 
 -- Expenses not yet on any report.
-select seedExpense('priya@slipjar.test', null, '2026-09-29', 'Fog City Coffee', 1240, 'meals', 'Coffee x2', 'Coffee with a candidate');
-select seedExpense('theo@slipjar.test', null, '2026-09-25', 'Voltmart', 3499, 'supplies', 'USB-C hub', '');
-select seedExpense('jonas@slipjar.test', null, '2026-09-24', 'Bay Rail', 8900, 'travel', 'Round trip to Sacramento', 'Train to the Sacramento client');
+select seedExpense('priya@example.com', null, '2026-09-29', 'Fog City Coffee', 1240, 'meals', 'Coffee x2', 'Coffee with a candidate');
+select seedExpense('theo@example.com', null, '2026-09-25', 'Voltmart', 3499, 'supplies', 'USB-C hub', '');
+select seedExpense('jonas@example.com', null, '2026-09-24', 'Bay Rail', 8900, 'travel', 'Round trip to Sacramento', 'Train to the Sacramento client');
 
 drop function seedExpense(text, text, date, text, integer, expenseCategory, text, text);
 drop function seedReport(text, text, reportStatus, timestamptz, timestamptz, timestamptz, text, text);
